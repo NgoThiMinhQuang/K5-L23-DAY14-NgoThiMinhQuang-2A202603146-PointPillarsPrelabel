@@ -1,6 +1,7 @@
 {
   "student": "146",
   "seed_tag": "393590736f",
+  "required_files_present": true,
   "A_frames": [
     "s02f36",
     "s04f25",
@@ -25,15 +26,39 @@
     "s05f24",
     "s05f48"
   ],
-  "B_prelabel_count": 159,
+  "B_reference_counts": {
+    "s01f11": 11,
+    "s01f43": 15,
+    "s01f59": 16,
+    "s03f04": 12,
+    "s03f31": 4,
+    "s03f58": 8,
+    "s04f00": 13,
+    "s04f16": 16,
+    "s04f37": 12,
+    "s05f00": 8,
+    "s05f24": 12,
+    "s05f48": 3
+  },
+  "B_reference_count": 130,
+  "B_reference_within_50m": 129,
+  "B_changed_frames": 12,
+  "B_metrics": {
+    "gt": 129,
+    "pred": 159,
+    "match": 114,
+    "delete": 45,
+    "add": 15,
+    "edit": 10,
+    "cost": 33.5
+  },
   "comparison_images": 3,
-  "B_images": 12,
   "prediction_commit": "326c2923b37b053827567ad4a251cfc31d093d70",
   "prediction_section_unchanged": true,
+  "frame_lists_unchanged": true,
+  "report_links_valid": true,
+  "repository": "https://github.com/NgoThiMinhQuang/K5-L23-DAY14-NgoThiMinhQuang-2A202603146-PointPillarsPrelabel",
   "pending": [
-    "manual_review_12_B_frames",
-    "export_ref_B",
-    "measure_B",
-    "final_report_and_submission"
+    "submit_final_commit_link_on_LMS"
   ]
 }

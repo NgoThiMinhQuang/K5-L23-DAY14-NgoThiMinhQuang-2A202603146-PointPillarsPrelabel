@@ -1,0 +1,169 @@
+{
+  "reference_counts": {
+    "s01f11": 11,
+    "s01f43": 15,
+    "s01f59": 16,
+    "s03f04": 12,
+    "s03f31": 4,
+    "s03f58": 8,
+    "s04f00": 13,
+    "s04f16": 16,
+    "s04f37": 12,
+    "s05f00": 8,
+    "s05f24": 12,
+    "s05f48": 3
+  },
+  "reference_total": 130,
+  "per_frame": {
+    "s01f11": {
+      "gt": 11,
+      "pred": 14,
+      "match": 10,
+      "delete": 4,
+      "add": 1,
+      "edit": 1,
+      "cost": 2.7
+    },
+    "s01f43": {
+      "gt": 15,
+      "pred": 12,
+      "match": 11,
+      "delete": 1,
+      "add": 4,
+      "edit": 1,
+      "cost": 4.8
+    },
+    "s01f59": {
+      "gt": 16,
+      "pred": 19,
+      "match": 15,
+      "delete": 4,
+      "add": 1,
+      "edit": 5,
+      "cost": 4.7
+    },
+    "s03f04": {
+      "gt": 12,
+      "pred": 14,
+      "match": 10,
+      "delete": 4,
+      "add": 2,
+      "edit": 0,
+      "cost": 3.2
+    },
+    "s03f31": {
+      "gt": 4,
+      "pred": 7,
+      "match": 3,
+      "delete": 4,
+      "add": 1,
+      "edit": 0,
+      "cost": 2.2
+    },
+    "s03f58": {
+      "gt": 8,
+      "pred": 13,
+      "match": 7,
+      "delete": 6,
+      "add": 1,
+      "edit": 1,
+      "cost": 3.3
+    },
+    "s04f00": {
+      "gt": 13,
+      "pred": 15,
+      "match": 13,
+      "delete": 2,
+      "add": 0,
+      "edit": 0,
+      "cost": 0.6
+    },
+    "s04f16": {
+      "gt": 16,
+      "pred": 16,
+      "match": 15,
+      "delete": 1,
+      "add": 1,
+      "edit": 0,
+      "cost": 1.3
+    },
+    "s04f37": {
+      "gt": 12,
+      "pred": 12,
+      "match": 10,
+      "delete": 2,
+      "add": 2,
+      "edit": 0,
+      "cost": 2.6
+    },
+    "s05f00": {
+      "gt": 8,
+      "pred": 15,
+      "match": 8,
+      "delete": 7,
+      "add": 0,
+      "edit": 1,
+      "cost": 2.6
+    },
+    "s05f24": {
+      "gt": 11,
+      "pred": 14,
+      "match": 10,
+      "delete": 4,
+      "add": 1,
+      "edit": 0,
+      "cost": 2.2
+    },
+    "s05f48": {
+      "gt": 3,
+      "pred": 8,
+      "match": 2,
+      "delete": 6,
+      "add": 1,
+      "edit": 1,
+      "cost": 3.3
+    }
+  },
+  "total": {
+    "gt": 129,
+    "pred": 159,
+    "match": 114,
+    "delete": 45,
+    "add": 15,
+    "edit": 10,
+    "cost": 33.5
+  },
+  "operations_by_class": {
+    "delete": {
+      "Car": 28,
+      "Cyclist": 17
+    },
+    "add": {
+      "Bus": 3,
+      "Pedestrian": 1,
+      "Cyclist": 6,
+      "Car": 4,
+      "Truck": 1
+    },
+    "edit": {
+      "Pedestrian": 1,
+      "Cyclist": 2,
+      "Car": 6,
+      "Truck": 1
+    }
+  },
+  "changed_frames": [
+    "s01f11",
+    "s01f43",
+    "s01f59",
+    "s03f04",
+    "s03f31",
+    "s03f58",
+    "s04f00",
+    "s04f16",
+    "s04f37",
+    "s05f00",
+    "s05f24",
+    "s05f48"
+  ]
+}

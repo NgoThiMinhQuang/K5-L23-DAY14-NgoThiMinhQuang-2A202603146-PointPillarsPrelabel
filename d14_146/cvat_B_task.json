@@ -19,5 +19,21 @@
     "s05f48": 8
   },
   "cuboids": 159,
-  "status": "prelabel_ready_for_manual_review"
+  "status": "manual_review_done_exported",
+  "reference_file": "d14_146/ref_B.json",
+  "reference_counts": {
+    "s01f11": 11,
+    "s01f43": 15,
+    "s01f59": 16,
+    "s03f04": 12,
+    "s03f31": 4,
+    "s03f58": 8,
+    "s04f00": 13,
+    "s04f16": 16,
+    "s04f37": 12,
+    "s05f00": 8,
+    "s05f24": 12,
+    "s05f48": 3
+  },
+  "reference_total": 130
 }

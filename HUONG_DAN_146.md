@@ -6,12 +6,12 @@
 - Dự đoán 5b đã commit/push trước sweep: `326c2923b37b053827567ad4a251cfc31d093d70`. Giữ nguyên mục 1 báo cáo.
 - Sweep 15 cấu hình đã xong. Chọn `score_thr=0.5, min_points=0`; chi phí A 23.6 → 11.1 (giảm 52.97%). Báo cáo đã có leave-one-out và ảnh compare.
 - B đã nạp đủ 12 frame, 159 hộp lên **http://localhost:8080/tasks/41/jobs/41**.
-- **Việc cần làm tiếp:** sửa tay đủ 12 frame B (chỉ số 0–11), thêm hộp sót bằng Shape, kiểm camera và Top/Side/Front, Save. Sau đó báo đã xong để xuất `ref_B.json`, đo B và hoàn tất báo cáo.
-- Không cần chạy lại các bước tạo A/sweep/B bên dưới. Chưa có `ref_B.json`, bài chưa sẵn sàng nộp.
+- B đã sửa, Save và xuất đủ 12 frame với 130 hộp trong `ref_B.json`, không có Track. Trong phạm vi 50 m: 129 hộp tham chiếu, xóa 45, thêm 15, sửa 10, chi phí 33.5. Báo cáo đã hoàn thiện phần B.
+- **Việc cần làm tiếp:** nộp link commit cuối có SHA lên LMS. Không cần chạy lại các bước tạo A/sweep/B bên dưới.
 
 Mã dùng trong lệnh: **146**. Sản phẩm: `d14_146/`, task `D14-146-A` và `D14-146-B`.
 Báo cáo: `report/individual/2A202603146_NgoThiMinhQuang.md`.
-Các mục chưa có kết quả trong báo cáo được để trống; không coi đây là bài đã hoàn thành.
+Báo cáo đã có số liệu A, B, leave-one-out, ảnh compare và giới hạn thực nghiệm.
 
 ## 1. Chuẩn bị PowerShell
 
@@ -141,7 +141,7 @@ Lưu kết quả leave-one-out vào mục 2, điền số xóa/thêm/sửa và c
 
 ## 9. Nộp bài
 
-Kiểm toàn bộ danh sách trong `SUBMISSION.md`. Tên repo theo đề dùng đuôi `PointPillarsPrelabel`; remote hiện dùng `PointPillars-Prelabel`, nên kiểm và chỉnh tên repo trên GitHub theo yêu cầu trước khi nộp, rồi cập nhật remote theo URL mới. Không cần đổi tên thư mục máy.
+Kiểm toàn bộ danh sách trong `SUBMISSION.md`. Repo đã được đổi đúng mẫu thành `K5-L23-DAY14-NgoThiMinhQuang-2A202603146-PointPillarsPrelabel`; origin đã cập nhật theo tên mới. Không cần đổi tên thư mục máy.
 
 ```powershell
 git status --short

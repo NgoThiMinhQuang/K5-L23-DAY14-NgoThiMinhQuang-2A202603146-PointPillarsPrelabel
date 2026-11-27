@@ -1,6 +1,6 @@
 # Báo cáo Day 14 — Ngô Thị Minh Quang — 2A202603146
 
-> Trạng thái: đã sửa và xuất nhãn tập A; tập B chưa hoàn thành. Nhãn tham chiếu được sửa tay trên CVAT trước khi xuất và đo.
+> Trạng thái: đã sửa, Save và xuất đủ tập A và B. Nhãn tham chiếu được sửa tay trên CVAT trước khi xuất và đo.
 
 - Mã học viên dùng với `--student`: `146`
 - `seed_tag` trong `frames_A.txt`: `393590736f`
@@ -54,29 +54,42 @@ Màu ảnh compare: xanh lá là hộp khớp, vàng cần chỉnh, đỏ cần 
 
 Đã tạo pre-label bằng `best_config.json` (`score_thr=0.5, min_points=0`) và nạp lên [task D14-146-B số 41](http://localhost:8080/tasks/41), [Job 41](http://localhost:8080/tasks/41/jobs/41). Có đủ 12 frame, 159 cuboid dạng Shape và 12 ảnh kiểm tra trong `d14_146/png_B/`. Đây là số dự đoán trước sửa, không phải số vật thể đúng.
 
-| Frame B | Hộp dự đoán trước sửa |
-|---|---:|
-| s01f11 | 14 |
-| s01f43 | 12 |
-| s01f59 | 19 |
-| s03f04 | 14 |
-| s03f31 | 7 |
-| s03f58 | 13 |
-| s04f00 | 15 |
-| s04f16 | 16 |
-| s04f37 | 12 |
-| s05f00 | 15 |
-| s05f24 | 14 |
-| s05f48 | 8 |
-| Tổng | 159 |
+| Frame B | Hộp dự đoán trước sửa | Hộp tham chiếu đã Save |
+|---|---:|---:|
+| s01f11 | 14 | 11 |
+| s01f43 | 12 | 15 |
+| s01f59 | 19 | 16 |
+| s03f04 | 14 | 12 |
+| s03f31 | 7 | 4 |
+| s03f58 | 13 | 8 |
+| s04f00 | 15 | 13 |
+| s04f16 | 16 | 16 |
+| s04f37 | 12 | 12 |
+| s05f00 | 15 | 8 |
+| s05f24 | 14 | 12 |
+| s05f48 | 8 | 3 |
+| Tổng | 159 | 130 |
 
 Số đo từ `scripts/pp_prelabel.py --frames d14_146/frames_B.txt --config d14_146/best_config.json --gt d14_146/ref_B.json`:
 
 | Xóa | Thêm | Sửa | Chi phí |
 |---:|---:|---:|---:|
-| Chưa đo | Chưa đo | Chưa đo | Chưa đo |
+| 45 | 15 | 10 | 33.5 |
 
-- Chưa có nhãn B đã sửa và Save để xuất thành `ref_B.json`, nên chưa tính số xóa/thêm/sửa hoặc kết luận loại hộp tốn công nhất. Dự đoán B không được dùng thay nhãn tham chiếu.
+- `ref_B.json` được xuất trực tiếp từ nhãn đã Save của task 41, đủ 12 frame và 130 cuboid dạng Shape, không có Track. Toàn bộ 12 frame có khác biệt về lớp hoặc hình học so với `pred_B.json`; không dùng dự đoán thay tham chiếu.
+- Lệnh đo tính 129 hộp tham chiếu trong phạm vi ngang 50 m, 159 hộp dự đoán và 114 cặp ghép. Một hộp tham chiếu nằm ngoài phạm vi đo nên tổng hộp trong file là 130, khác GT 129 trong log. Kết quả: `0.3 × 45 + 1.0 × 15 + 0.5 × 10 = 33.5`. Log chính thức ở `d14_146/measure_B_log.txt`, số liệu từng frame ở `d14_146/metrics_B.json`.
+- Theo tổng chi phí quy ước, Car đóng góp nhiều nhất: 28 hộp xóa, 4 hộp thêm và 6 hộp sửa, tương đương 15.4 điểm. Cyclist đứng sau với 17 xóa, 6 thêm, 2 sửa, tương đương 12.1 điểm. Trong nhóm vật bị bỏ sót cần thêm, Cyclist nhiều nhất (6 hộp); cần bao cả phương tiện và người lái trong một cuboid.
+
+| Lớp | Xóa | Thêm | Sửa | Chi phí quy ước |
+|---|---:|---:|---:|---:|
+| Car | 28 | 4 | 6 | 15.4 |
+| Cyclist | 17 | 6 | 2 | 12.1 |
+| Pedestrian | 0 | 1 | 1 | 1.5 |
+| Truck | 0 | 1 | 1 | 1.5 |
+| Bus | 0 | 3 | 0 | 3.0 |
+| Tổng | 45 | 15 | 10 | 33.5 |
+
+Các thao tác trên được suy ra từ phép ghép giữa dự đoán và tham chiếu, không phải log số lần nhấp chuột. Khi cặp ghép sai lớp, thao tác sửa được phân theo lớp tham chiếu. Chưa đo thời gian thực tế và chưa chạy cấu hình gốc trên B, nên không khẳng định phần trăm tiết kiệm công sửa trên B.
 
 ## 5. Giới hạn
 
