@@ -1,0 +1,23 @@
+{
+  "task_id": 41,
+  "name": "D14-146-B",
+  "url": "http://localhost:8080/tasks/41",
+  "job_url": "http://localhost:8080/tasks/41/jobs/41",
+  "source": "d14_146/pred_B.json",
+  "frames": {
+    "s01f11": 14,
+    "s01f43": 12,
+    "s01f59": 19,
+    "s03f04": 14,
+    "s03f31": 7,
+    "s03f58": 13,
+    "s04f00": 15,
+    "s04f16": 16,
+    "s04f37": 12,
+    "s05f00": 15,
+    "s05f24": 14,
+    "s05f48": 8
+  },
+  "cuboids": 159,
+  "status": "prelabel_ready_for_manual_review"
+}

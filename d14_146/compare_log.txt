@@ -1,0 +1,10 @@
+Tham số đã đổi: score_thr: 0.1 -> 0.5
+
+frame     chi phí gốc   của bạn
+s02f36           10.9       4.9
+s04f25            2.2       1.6
+s05f18           10.5       4.6
+TỔNG             23.6      11.1
+
+Cấu hình của bạn giảm 53% công sửa so với cấu hình gốc trên 3 frame.
+Ảnh so sánh: d14_146\compare/

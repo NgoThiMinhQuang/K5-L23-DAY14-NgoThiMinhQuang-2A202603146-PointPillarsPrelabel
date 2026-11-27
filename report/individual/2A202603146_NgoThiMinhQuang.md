@@ -18,30 +18,70 @@ Giả thuyết ghi trước khi chạy `scripts/pp_sweep.py`. Giữ nguyên mụ
 
 | Cấu hình | Xóa | Thêm | Sửa | Chi phí |
 |---|---:|---:|---:|---:|
-| Gốc | | | | |
-| `best_config.json` | | | | |
+| Gốc | 57 | 4 | 5 | 23.6 |
+| `best_config.json` | 7 | 7 | 4 | 11.1 |
 
-- Tham số đã đổi trong `best_config.json`: ...
-- Kết quả leave-one-out (dán các dòng `scripts/pp_sweep.py` in ra): ...
-- Cấu hình có ổn định trên từng frame không? Vì sao tôi vẫn chọn (hoặc không chọn) nó: ...
+- Tham số thay đổi: `score_thr` từ 0.1 lên 0.5. Giữ `min_points=0`, `passes=4`, `range_m=50` và các tham số còn lại ở mặc định. Lưới gồm 15 cấu hình: `score_thr=0.1,0.2,0.3,0.4,0.5` kết hợp `min_points=0,5,10`; bảng đầy đủ ở `d14_146/sweep.csv`, đầu ra lệnh ở `d14_146/sweep_log.txt`.
+- `score_thr=0.5, min_points=0` và `score_thr=0.5, min_points=5` cùng chi phí 11.1 và cùng số xóa/thêm/sửa. Chọn cấu hình đầu tiên do script xếp hạng, không thêm bộ lọc điểm khi chưa có cải thiện đo được. `min_points=10` làm chi phí tăng lên 11.6 ở ngưỡng 0.5.
+- Kết quả leave-one-out nguyên văn:
+
+```text
+s02f36: cấu hình chọn {'score_thr': '0.5', 'min_points': '0'} → 4.9 (tốt nhất có thể 4.9)
+s04f25: cấu hình chọn {'score_thr': '0.5', 'min_points': '0'} → 1.6 (tốt nhất có thể 1.6)
+s05f18: cấu hình chọn {'score_thr': '0.5', 'min_points': '0'} → 4.6 (tốt nhất có thể 4.5)
+```
+
+- Cấu hình được chọn giống nhau ở cả ba lượt giữ lại một frame để kiểm tra. Hai frame đạt mức tốt nhất trong lưới; s05f18 cao hơn mức tốt nhất 0.1 điểm. Kết quả cho thấy lựa chọn tương đối ổn định trong tập A, nhưng chỉ có 3 frame nên chưa đủ khẳng định tổng quát tốt trên B. Tổng chi phí leave-one-out là 11.1.
 
 ## 3. Trước/sau (bước 8)
 
-![so sánh](../../d14_146/compare/<frame>.jpg)
+![So sánh BEV cấu hình gốc bên trái và tuned bên phải trên s02f36](../../d14_146/compare/s02f36.jpg)
 
-- `scripts/pp_compare.py` báo giảm (hoặc tăng) ...% công sửa trên tập A.
-- Dự đoán ở mục 1 đúng hay sai? Giải thích bằng số box xóa/thêm/sửa: ...
+- `scripts/pp_compare.py` báo giảm **53%** chi phí sửa trên A. Từ số liệu chưa làm tròn tỷ lệ: `(23.6 - 11.1) / 23.6 × 100 = 52.97%`. Đây là mức giảm theo công thức chi phí, không phải phần trăm thời gian lao động thực tế.
+- Dự đoán mục 1 đúng về chiều tác động của `score_thr`: tăng ngưỡng làm giảm chi phí. Tuy nhiên mức tốt nhất trong lưới là **0.5**, cao hơn mức dự kiến 0.4. Tại 0.4 và `min_points=5`, chi phí là 13.2; tại 0.5 và `min_points=0`, chi phí là 11.1. Bộ lọc `min_points=5` không tạo cải thiện bổ sung ở cấu hình thắng.
+- Số hộp cần xóa giảm từ 57 xuống 7, giúp giảm 15.0 điểm chi phí. Số cần thêm tăng từ 4 lên 7, làm tăng 3.0 điểm; số cần sửa giảm từ 5 xuống 4, giảm 0.5 điểm. Tổng cộng giảm `15.0 - 3.0 + 0.5 = 12.5` điểm. Vì vậy không thể nói mọi hộp bị loại đều là hộp thừa hoặc khẳng định ngưỡng cao không gây bỏ sót.
+
+| Frame A | Chi phí gốc | Chi phí tuned | Mức giảm |
+|---|---:|---:|---:|
+| s02f36 | 10.9 | 4.9 | 6.0 |
+| s04f25 | 2.2 | 1.6 | 0.6 |
+| s05f18 | 10.5 | 4.6 | 5.9 |
+| Tổng | 23.6 | 11.1 | 12.5 |
+
+Màu ảnh compare: xanh lá là hộp khớp, vàng cần chỉnh, đỏ cần xóa, xanh dương là vật trong tham chiếu bị dự đoán bỏ sót. Hai ảnh còn lại: [s04f25](../../d14_146/compare/s04f25.jpg), [s05f18](../../d14_146/compare/s05f18.jpg). Đầu ra so sánh được lưu ở `d14_146/compare_log.txt`.
 
 ## 4. Tập B
+
+Đã tạo pre-label bằng `best_config.json` (`score_thr=0.5, min_points=0`) và nạp lên [task D14-146-B số 41](http://localhost:8080/tasks/41), [Job 41](http://localhost:8080/tasks/41/jobs/41). Có đủ 12 frame, 159 cuboid dạng Shape và 12 ảnh kiểm tra trong `d14_146/png_B/`. Đây là số dự đoán trước sửa, không phải số vật thể đúng.
+
+| Frame B | Hộp dự đoán trước sửa |
+|---|---:|
+| s01f11 | 14 |
+| s01f43 | 12 |
+| s01f59 | 19 |
+| s03f04 | 14 |
+| s03f31 | 7 |
+| s03f58 | 13 |
+| s04f00 | 15 |
+| s04f16 | 16 |
+| s04f37 | 12 |
+| s05f00 | 15 |
+| s05f24 | 14 |
+| s05f48 | 8 |
+| Tổng | 159 |
 
 Số đo từ `scripts/pp_prelabel.py --frames d14_146/frames_B.txt --config d14_146/best_config.json --gt d14_146/ref_B.json`:
 
 | Xóa | Thêm | Sửa | Chi phí |
 |---:|---:|---:|---:|
-| | | | |
+| Chưa đo | Chưa đo | Chưa đo | Chưa đo |
 
-- Loại box tốn công sửa nhất ở tập B: ...
+- Chưa có nhãn B đã sửa và Save để xuất thành `ref_B.json`, nên chưa tính số xóa/thêm/sửa hoặc kết luận loại hộp tốn công nhất. Dự đoán B không được dùng thay nhãn tham chiếu.
 
 ## 5. Giới hạn
 
-- Nêu ít nhất 2 giới hạn (ví dụ: chỉ 3 frame tune; model KITTI không có Truck/Bus; chi phí là công thức, chưa phải thời gian sửa thật): ...
+- Tập tune chỉ có 3 frame; kết quả leave-one-out chưa đủ đại diện cho các cảnh và loại vật thể khác trên B.
+- Mô hình học trên KITTI, chỉ có Car/Cyclist/Pedestrian. Truck/Bus được suy ra bằng luật kích thước nên có thể sai lớp, sai kích thước hoặc bị chia thành nhiều hộp.
+- Tham chiếu A do người sửa từ pre-label đã lọc (0.4, 5 điểm). Quy trình này có thể gây thiên lệch: vật đã bị lọc mất có thể không được bổ sung đầy đủ. Chất lượng tham chiếu cần kiểm camera và point cloud, không suy ra chỉ từ tổng số hộp.
+- Chi phí là tổng trọng số quy ước, chỉ tính trong bán kính ngang 50 m; không phải phép đo thời gian sửa thật. Ghép hộp theo BEV IoU và các ngưỡng sai số cũng không thay thế việc rà 3D.
+- Ngưỡng 0.5 là mức cao nhất đã thử; kết quả chỉ nói đây là mức tốt nhất trong lưới đã chạy. Không kết luận đây là tối ưu toàn cục hoặc có thể tiếp tục tăng ngưỡng mà không tăng bỏ sót.

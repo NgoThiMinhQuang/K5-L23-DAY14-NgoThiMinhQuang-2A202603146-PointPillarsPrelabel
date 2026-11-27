@@ -1,0 +1,15 @@
+frame     box  lớp
+s01f11     14  {'Car': 12, 'Pedestrian': 1, 'Cyclist': 1}  cảnh báo kích thước=1  6.1s
+s01f43     12  {'Car': 9, 'Cyclist': 2, 'Pedestrian': 1}  cảnh báo kích thước=0  6.1s
+s01f59     19  {'Car': 12, 'Cyclist': 7}  cảnh báo kích thước=0  5.4s
+s03f04     14  {'Car': 13, 'Cyclist': 1}  cảnh báo kích thước=0  5.7s
+s03f31      7  {'Car': 5, 'Cyclist': 2}  cảnh báo kích thước=0  8.1s
+s03f58     13  {'Car': 8, 'Cyclist': 5}  cảnh báo kích thước=0  6.5s
+s04f00     15  {'Car': 14, 'Cyclist': 1}  cảnh báo kích thước=0  5.5s
+s04f16     16  {'Car': 16}  cảnh báo kích thước=0  4.2s
+s04f37     12  {'Car': 12}  cảnh báo kích thước=0  4.6s
+s05f00     15  {'Car': 12, 'Cyclist': 3}  cảnh báo kích thước=0  4.2s
+s05f24     14  {'Car': 14}  cảnh báo kích thước=0  4.4s
+s05f48      8  {'Car': 5, 'Cyclist': 3}  cảnh báo kích thước=0  4.4s
+Đã ghi d14_146/pred_B.json
+Đã vẽ 12 ảnh vào d14_146\png_B/

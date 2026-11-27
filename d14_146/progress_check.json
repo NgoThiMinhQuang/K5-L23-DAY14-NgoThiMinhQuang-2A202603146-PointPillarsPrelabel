@@ -1,0 +1,39 @@
+{
+  "student": "146",
+  "seed_tag": "393590736f",
+  "A_frames": [
+    "s02f36",
+    "s04f25",
+    "s05f18"
+  ],
+  "A_reference_counts": {
+    "s02f36": 11,
+    "s04f25": 20,
+    "s05f18": 12
+  },
+  "B_frames": [
+    "s01f11",
+    "s01f43",
+    "s01f59",
+    "s03f04",
+    "s03f31",
+    "s03f58",
+    "s04f00",
+    "s04f16",
+    "s04f37",
+    "s05f00",
+    "s05f24",
+    "s05f48"
+  ],
+  "B_prelabel_count": 159,
+  "comparison_images": 3,
+  "B_images": 12,
+  "prediction_commit": "326c2923b37b053827567ad4a251cfc31d093d70",
+  "prediction_section_unchanged": true,
+  "pending": [
+    "manual_review_12_B_frames",
+    "export_ref_B",
+    "measure_B",
+    "final_report_and_submission"
+  ]
+}
